@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000014">
+  <title>World Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="globe"></div>
+
+  <!-- شاشة الترحيب -->
+  <div id="welcome" class="overlay">
+    <div class="card">
+      <h1 id="w-title"></h1>
+      <p id="w-choose"></p>
+      <div id="lang-buttons"></div>
+      <input id="name-input" type="text" maxlength="30" autocomplete="off">
+      <button id="start-btn"></button>
+    </div>
+  </div>
+
+  <!-- زر الإعدادات -->
+  <button id="settings-btn" aria-label="Settings">⚙️</button>
+
+  <div id="settings" class="panel hidden">
+    <h3 id="s-title"></h3>
+    <label id="s-lang-label" for="lang-select"></label>
+    <select id="lang-select"></select>
+    <label id="s-name-label" for="name-edit"></label>
+    <input id="name-edit" type="text" maxlength="30" autocomplete="off">
+    <button id="s-close"></button>
+  </div>
+
+  <!-- تلميح -->
+  <div id="hint" class="hidden"></div>
+
+  <!-- لوحة معلومات الدولة والمعالم -->
+  <aside id="info" class="panel hidden">
+    <button id="info-close" aria-label="Close">✕</button>
+    <h2 id="country-name"></h2>
+    <h3 id="lm-title"></h3>
+    <div id="lm-list"></div>
+    <button id="stop-btn"></button>
+  </aside>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="lang/translations.js"></script>
+  <script src="data/landmarks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
